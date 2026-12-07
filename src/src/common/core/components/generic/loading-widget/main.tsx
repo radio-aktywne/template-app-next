@@ -3,10 +3,10 @@ import { Center } from "@radio-aktywne/ui";
 
 import type { LoadingWidgetInput } from "./types";
 
-export function LoadingWidget({ type }: LoadingWidgetInput) {
+export function LoadingWidget(input: LoadingWidgetInput) {
   return (
     <Center>
-      <Loader type={type} />
+      <Loader {...input} />
     </Center>
   );
 }
