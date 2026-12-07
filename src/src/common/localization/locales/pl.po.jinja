@@ -20,8 +20,15 @@ msgstr "/"
 #: src/common/routing/constants.ts:6
 msgid "/example"
 msgstr "/przyklad"
+{%- if identity and access %}
 
-#: src/client/example/components/example-widget/main.tsx:50
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:29
+msgid "Access denied"
+msgstr "Brak dostępu"
+{%- endif %}
+
+#: src/client/example/components/example-widget/main.tsx:51
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:24
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
@@ -29,6 +36,10 @@ msgstr "Wystąpił nieoczekiwany błąd"
 msgid "Enter some value"
 msgstr "Wprowadź jakąś wartość"
 
+{% if identity and access %}#: src/isomorphic/access/components/forbidden-widget/main.tsx:22
+{% endif %}#: src/isomorphic/core/components/generic/error-widget/main.tsx:17
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:20
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:23
 #: src/isomorphic/notifications/hooks/use-notifications/main.ts:40
 msgid "Error"
 msgstr "Błąd"
@@ -36,6 +47,20 @@ msgstr "Błąd"
 #: src/app/(root)/error.tsx:11
 msgid "Error • {{ appname }}"
 msgstr "Błąd • {{ appname }}"
+{%- if identity and access %}
+
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:18
+msgid "Error 403"
+msgstr "Błąd 403"
+{%- endif %}
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:19
+msgid "Error 404"
+msgstr "Błąd 404"
+
+#: src/client/example/components/example-widget/main.tsx:71
+msgid "Example"
+msgstr "Przykład"
 
 #: src/app/(root)/layout.tsx:{% if identity %}39{% else %}37{% endif %}
 msgid "{{ description }}"
@@ -52,17 +77,25 @@ msgid "Forbidden • {{ appname }}"
 msgstr "Brak dostępu • {{ appname }}"
 {%- endif %}
 
+#: src/client/example/components/example-widget/main.tsx:73
+msgid "Form"
+msgstr "Formularz"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:35
+msgid "Home page"
+msgstr "Strona główna"
+
 #: src/isomorphic/notifications/hooks/use-notifications/main.ts:51
 msgid "Info"
 msgstr "Informacja"
 
-#: src/client/example/components/example-widget/main.tsx:39
-#: src/client/example/components/example-widget/main.tsx:60
+#: src/client/example/components/example-widget/main.tsx:40
+#: src/client/example/components/example-widget/main.tsx:61
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane wejściowe"
 {%- if identity %}
 
-#: src/isomorphic/identity/components/identity-widget/main.tsx:24
+#: src/isomorphic/identity/components/identity-widget/main.tsx:21
 msgid "Logout"
 msgstr "Wyloguj się"
 {%- endif %}
@@ -71,15 +104,15 @@ msgstr "Wyloguj się"
 msgid "Not Found • {{ appname }}"
 msgstr "Nie znaleziono • {{ appname }}"
 
-#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:15
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:30
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:25
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:32
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:16
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:27
 msgid "Something went wrong"
 msgstr "Coś poszło nie tak"
 
@@ -91,6 +124,10 @@ msgstr "Wyślij"
 msgid "Success"
 msgstr "Sukces"
 
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:27
+msgid "This page doesn't exist"
+msgstr "Ta strona nie istnieje"
+
 #: src/isomorphic/notifications/hooks/use-notifications/main.ts:73
 msgid "Warning"
 msgstr "Ostrzeżenie"
@@ -100,7 +137,7 @@ msgid "Why did the chicken cross the road? To get to the other side."
 msgstr "Dlaczego kura przeszła przez ulicę? Żeby dostać się na drugą stronę."
 {%- if identity and access %}
 
-#: src/isomorphic/access/components/forbidden-widget/main.tsx:16
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:26
 msgid "You are not allowed to access this page"
 msgstr "Nie masz dostępu do tej strony"
 {%- endif %}
