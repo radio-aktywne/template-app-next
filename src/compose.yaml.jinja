@@ -15,6 +15,7 @@ services:
       - "{{ envprefix }}__IDENTITY__USERS__DEBUG__TRAITS__NAMES__DISPLAY=${ {{- envprefix }}__IDENTITY__USERS__DEBUG__TRAITS__NAMES__DISPLAY:-Debug User}" # yamllint disable-line rule:line-length
       - "{{ envprefix }}__IDENTITY__USERS__DEBUG__TRAITS__PICTURES__PROFILE__URL=${ {{- envprefix }}__IDENTITY__USERS__DEBUG__TRAITS__PICTURES__PROFILE__URL:-}" # yamllint disable-line rule:line-length
       {%- endif %}
+      - "{{ envprefix }}__LOCALIZATION__LOCALES__DEFAULT=${ {{- envprefix }}__LOCALIZATION__LOCALES__DEFAULT:-en}"
       - "{{ envprefix }}__SERVER__HOST=${ {{- envprefix }}__SERVER__HOST:-0.0.0.0}"
       - "{{ envprefix }}__SERVER__PORT=${ {{- envprefix }}__SERVER__PORT:-{{ port -}} }"
     network_mode: host
