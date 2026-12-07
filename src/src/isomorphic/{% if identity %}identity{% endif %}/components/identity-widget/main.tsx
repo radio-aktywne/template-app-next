@@ -1,8 +1,8 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { UserMenu } from "@radio-aktywne/ui";
-import { MdLogout } from "react-icons/md";
+import { Menu } from "@mantine/core";
+import { NavMenu } from "@radio-aktywne/ui";
 
 import type { IdentityWidgetInput } from "./types";
 
@@ -16,16 +16,10 @@ export function IdentityWidget({}: IdentityWidgetInput) {
   if (identity.user === null) return null;
 
   return (
-    <UserMenu
-      items={[
-        {
-          color: "red",
-          icon: MdLogout,
-          label: localization.localize(msg({ message: "Logout" })),
-          url: "/auth/logout",
-        },
-      ]}
-      user={{ name: identity.user.traits.names.display }}
-    />
+    <NavMenu label={identity.user.traits.names.display}>
+      <Menu.Item component="a" href="/auth/logout">
+        {localization.localize(msg({ message: "Logout" }))}
+      </Menu.Item>
+    </NavMenu>
   );
 }

@@ -1,10 +1,10 @@
-import { PageLayout } from "@radio-aktywne/ui";
-
 import type { LayoutViewInput } from "../types";
 import type { Schemas } from "./schemas";
 import type { Keys } from "./types";
-{%- if identity %}
 
+import { PageLayout } from "../../common/core/components/generic/page-layout";
+import { BrandWidget } from "../../isomorphic/core/components/generic/brand-widget";
+{%- if identity %}
 import { IdentityWidget } from "../../isomorphic/identity/components/identity-widget";
 {%- endif %}
 
@@ -13,12 +13,11 @@ export async function RootLayoutView({
 }: LayoutViewInput<typeof Schemas.Path, Keys.Slots>) {
   {%- if identity %}
   return (
-    <PageLayout>
-      <IdentityWidget />
+    <PageLayout brand={<BrandWidget />} navigation={<IdentityWidget />}>
       {children}
     </PageLayout>
   );
   {%- else %}
-  return <PageLayout>{children}</PageLayout>;
+  return <PageLayout brand={<BrandWidget />}>{children}</PageLayout>;
   {%- endif %}
 }

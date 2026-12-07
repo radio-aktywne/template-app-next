@@ -1,11 +1,10 @@
-import { Loader } from "@mantine/core";
-import { Center } from "@radio-aktywne/ui";
+import { Center, Loader } from "@mantine/core";
 
 import type { LoadingWidgetInput } from "./types";
 
 export function LoadingWidget(input: LoadingWidgetInput) {
   return (
-    <Center>
+    <Center h="100%">
       <Loader {...input} />
     </Center>
   );
