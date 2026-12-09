@@ -2,7 +2,7 @@
 
 import { msg } from "@lingui/core/macro";
 import { Group } from "@mantine/core";
-import { Page, PageHeader, Panel } from "@radio-aktywne/ui";
+import { PageHeader, Panel } from "@radio-aktywne/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback } from "react";
 
@@ -62,7 +62,7 @@ export function ExampleWidget({}: ExampleWidgetInput) {
   }, [notifications.error]);
 
   return (
-    <Page>
+    <>
       <PageHeader
         description={dayjs
           .unix(timestamp)
@@ -75,6 +75,6 @@ export function ExampleWidget({}: ExampleWidgetInput) {
           <ExampleForm onError={handleError} onSubmit={handleSubmit} />
         </Group>
       </Panel>
-    </Page>
+    </>
   );
 }
